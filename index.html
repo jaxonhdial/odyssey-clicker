@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Odyssey Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Odyssey Clicker</h1>
+  <div id="sceneTitle">Loading...</div>
+
+  <div id="mcPointsDisplay">MC Points: 0</div>
+
+  <div id="gameContainer">
+    <!-- Clicker Section -->
+    <div id="clickerSection">
+      <img id="clickButton" src="assets/odyssey-logo.jpeg" alt="Click Button">
+    </div>
+
+    <!-- Right Column -->
+    <div id="rightColumn">
+      <!-- Audio + Summary Button -->
+      <div id="audioControls">
+        <audio id="sceneAudio" controls></audio>
+        <button id="readSummaryBtn" disabled>Read Summary</button>
+      </div>
+
+      <!-- Upgrades -->
+      <div id="upgradeContainer">
+        <h3>Upgrades</h3>
+        <div id="upgradeButtons"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Modal + Backdrop -->
+  <div id="summaryBackdrop" class="hidden"></div>
+  <div id="summaryPanel" class="hidden">
+    <h3>Summary</h3>
+    <p id="summaryText"></p>
+    <h3>KKY Parallel</h3>
+    <p id="parallelText"></p>
+    <button id="nextSceneBtn">Next Scene</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

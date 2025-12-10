@@ -1,0 +1,208 @@
+/* === Global Styles === */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* prevent scrolling */
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #1b1b1b;
+  color: #dcdcdc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  margin: 0.8rem 0 0.3rem 0;
+  color: aquamarine;
+  text-shadow: 0 0 8px rgba(127, 255, 212, 0.35);
+  font-size: 1.5rem;
+}
+
+#sceneTitle {
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+  color: aquamarine;
+  text-shadow: 0 0 6px rgba(127, 255, 212, 0.25);
+}
+
+#mcPointsDisplay {
+  margin-top: 0.6rem;
+  font-size: 1.2rem;
+  color: aquamarine;
+  text-shadow: 0 0 6px rgba(127, 255, 212, 0.35);
+}
+
+/* === Game Layout === */
+#gameContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 1400px;
+  margin-top: 1rem;
+  gap: 1.2rem;
+  height: calc(100vh - 180px);
+}
+
+#clickerSection {
+  flex: 1 1 350px;
+  max-width: 600px;
+  background: #2a2a2a;
+  padding: 1.5rem;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 20px rgba(127, 255, 212, 0.1);
+}
+
+#clickButton {
+  width: min(220px, 25vw);
+  height: min(220px, 25vw);
+  border: 2px solid aquamarine;
+  border-radius: 12px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: 0 0 12px rgba(127, 255, 212, 0.25);
+}
+
+#clickButton:active { transform: scale(0.95); }
+
+#rightColumn {
+  flex: 1 1 350px;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+/* Audio + Summary Button */
+#audioControls {
+  background: #2a2a2a;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(127, 255, 212, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#audioControls button {
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  border: none;
+  background: aquamarine;
+  color: #1b1b1b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.25s;
+  width: 60%;
+  max-width: 180px;
+}
+
+#audioControls button:hover:not(:disabled) {
+  transform: scale(1.05);
+  background-color: #7fffd4cc;
+}
+
+#audioControls button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Upgrades */
+#upgradeContainer {
+  background: #2a2a2a;
+  padding: 1.2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(127, 255, 212, 0.1);
+  overflow-y: auto;
+  max-height: 40vh;
+}
+
+#upgradeContainer h3 {
+  color: aquamarine;
+  text-shadow: 0 0 8px rgba(127, 255, 212, 0.25);
+  margin-bottom: 1rem;
+}
+
+#upgradeButtons { display: flex; flex-direction: column; gap: 0.6rem; }
+
+#upgradeButtons button {
+  background-color: #1f1f1f;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 0.8rem;
+  font-weight: 600;
+  color: aquamarine;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+#upgradeButtons button:hover:not(:disabled) {
+  background-color: #2e2e2e;
+  border-color: aquamarine;
+  transform: scale(1.02);
+}
+
+#upgradeButtons button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* === Summary Modal === */
+#summaryBackdrop {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 999;
+  display: none;
+}
+
+#summaryPanel {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #2a2a2a;
+  padding: 1.8rem;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(127, 255, 212, 0.4);
+  text-align: center;
+  z-index: 1000;
+  display: none;
+}
+
+#summaryPanel h3 { color: aquamarine; margin-bottom: 1rem; }
+
+#nextSceneBtn {
+  margin-top: 1.4rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 6px;
+  background-color: aquamarine;
+  border: none;
+  color: #1b1b1b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#nextSceneBtn:hover { background-color: #7fffd4cc; transform: scale(1.04); }
+
+/* === RESPONSIVE === */
+@media (max-width: 850px) {
+  #clickButton { width: min(150px, 36vw); height: min(150px, 36vw); }
+}
+
+@media (max-width: 600px) {
+  #gameContainer { flex-direction: column; align-items: center; height: auto; }
+  #clickButton { width: 130px; height: 130px; }
+  #audioControls, #upgradeContainer, #summaryPanel { width: 95%; }
+}
