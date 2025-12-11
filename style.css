@@ -37,6 +37,14 @@ h1 {
   text-shadow: 0 0 6px rgba(127, 255, 212, 0.35);
 }
 
+#passiveDisplay {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  color: aquamarine;
+  text-shadow: 0 0 6px rgba(127, 255, 212, 0.35);
+}
+
+
 /* === Game Layout === */
 #gameContainer {
   display: flex;
